@@ -19,6 +19,14 @@ const pending = {
 
 const unattributed = { folder: live.folder, name: live.name, status: live.status, url: live.url }
 
+const telemetry = {
+  inputTokens: 1000,
+  cachedInputTokens: 900,
+  outputTokens: 50,
+  costUsd: 0.12,
+  durationSeconds: 600,
+}
+
 const invalidCases: [description: string, data: unknown][] = [
   ['a duplicated folder', [live, { ...live, url: 'https://elsewhere.example' }]],
   ['a duplicated deployment', [live, { ...live, folder: 'opus-5-rerun' }]],
@@ -28,6 +36,12 @@ const invalidCases: [description: string, data: unknown][] = [
   ['an unrecognised field', [{ ...live, rank: 1 }]],
   ['a leftover blurb', [{ ...live, blurb: 'one line on what this build does' }]],
   ['an empty directory', []],
+  ['partial telemetry', [{ ...live, telemetry: { ...telemetry, costUsd: undefined } }]],
+  ['negative telemetry', [{ ...live, telemetry: { ...telemetry, outputTokens: -1 } }]],
+  [
+    'more cached input than input',
+    [{ ...live, telemetry: { ...telemetry, cachedInputTokens: 1001 } }],
+  ],
   ['a build with no lab', [unattributed]],
   ['an unknown lab', [{ ...live, lab: 'Acme' }]],
   ['a lab spelt in the wrong case', [{ ...live, lab: 'XAI' }]],
@@ -44,6 +58,12 @@ describe('modelSitesSchema', () => {
     expect(result.success).toBe(true)
     // Sonnet before Opus is not alphabetical, so this fails if a sort returns.
     expect(result.data?.map((site) => site.folder)).toEqual(['sonnet-5', 'opus-5', 'grok-4.6'])
+  })
+
+  it('accepts builds with and without telemetry', () => {
+    const result = modelSitesSchema.safeParse([{ ...live, telemetry }, pending])
+
+    expect(result.data?.map((site) => site.telemetry)).toEqual([telemetry, undefined])
   })
 
   it.each(invalidCases)('rejects %s', (_description, data) => {

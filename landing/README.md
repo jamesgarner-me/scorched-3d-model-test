@@ -71,7 +71,14 @@ all derive from it.
   "name": "Sonnet 5",
   "lab": "Anthropic",
   "status": "live",
-  "url": "https://scorched-3d-sonnet-5.vercel.app"
+  "url": "https://scorched-3d-sonnet-5.vercel.app",
+  "telemetry": {
+    "inputTokens": 4056539,
+    "cachedInputTokens": 3632617,
+    "outputTokens": 141680,
+    "costUsd": 6.09,
+    "durationSeconds": 2230
+  }
 }
 ```
 
@@ -87,6 +94,23 @@ Order matters within a lab: put the newest model first. The page has one section
 per lab, and each section keeps the order of the JSON. That order is recency and
 not ranking, because this is a directory rather than a leaderboard. Labs
 themselves are always alphabetical, and a lab with no models has no section.
+
+### Run telemetry
+
+`telemetry` is optional, but all of its fields are required once it is there.
+Leave it out when the run was not measured, and the card says so. Do not estimate.
+
+- `inputTokens`: all input, including cache reads and cache writes.
+- `cachedInputTokens`: the part of `inputTokens` read from cache.
+- `outputTokens`: all output, including thinking.
+- `costUsd`: cost at the provider's list price, whatever was actually paid.
+- `durationSeconds`: wall-clock time from prompt to finish, including tool runs
+  such as builds and tests.
+
+Tokens and cost include any helper models the agent called. For a Claude Code run,
+`scripts/run-telemetry.mjs` prints the whole block.
+
+### Labs
 
 `lab` must be one of the `labs` in `src/lib/models.ts`. For a lab that is not
 there yet, add it to that list in alphabetical position.

@@ -4,7 +4,14 @@
     "name": "Opus 5.6",
     "lab": "Anthropic",
     "status": "live",
-    "url": "https://scorched-3d-opus-5-6.vercel.app"
+    "url": "https://scorched-3d-opus-5-6.vercel.app",
+    "telemetry": {
+      "inputTokens": 4056539,
+      "cachedInputTokens": 3632617,
+      "outputTokens": 141680,
+      "costUsd": 6.09,
+      "durationSeconds": 2230
+    }
   },
   {
     "folder": "fable-5.1",

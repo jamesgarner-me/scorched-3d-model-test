@@ -15,11 +15,15 @@
 #
 # Usage:
 #   ./scripts/bootstrap-model-test.sh <model-folder-name> [--verify] [--keep]
+#                                     [--telemetry-log <file>]
 #
 # Flags:
 #   --verify  Run `npm ci` (or `npm install`) and `npm run build` in the temp dir before
 #             copying back (warns on failure, never blocks).
 #   --keep    Keep the temp dir after copying (default: ask).
+#   --telemetry-log <file>
+#             Log of a headless Claude Code run. Prints its token, cost and time
+#             figures, ready for landing/src/data/models.json.
 
 set -euo pipefail
 
@@ -29,13 +33,24 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 NAME=""
 VERIFY=0
 KEEP=0
+TELEMETRY_LOG=""
 
-for arg in "$@"; do
+while [[ $# -gt 0 ]]; do
+  arg="$1"
+  shift
   case "${arg}" in
     --verify) VERIFY=1 ;;
     --keep) KEEP=1 ;;
+    --telemetry-log)
+      if [[ $# -eq 0 ]]; then
+        echo "--telemetry-log needs a file." >&2
+        exit 1
+      fi
+      TELEMETRY_LOG="$1"
+      shift
+      ;;
     -h|--help)
-      sed -n '2,24p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      sed -n '2,27p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     -*)
@@ -148,11 +163,18 @@ else
   echo "Kept: ${WORK_DIR}"
 fi
 
+if [[ -n "${TELEMETRY_LOG}" ]]; then
+  echo
+  echo "Run telemetry, for this model's entry in landing/src/data/models.json:"
+  node "${SCRIPT_DIR}/run-telemetry.mjs" "${TELEMETRY_LOG}" ||
+    echo "Warning: could not read telemetry. The app was still copied." >&2
+fi
+
 cat <<EOF
 
 Remaining manual steps:
   - Create a Vercel project with Root Directory models/${NAME}
-  - Add it to landing/src/data/models.json
+  - Add it to landing/src/data/models.json, with its run telemetry
   - Update the README layout and deployment tables
   - Commit and push
 EOF

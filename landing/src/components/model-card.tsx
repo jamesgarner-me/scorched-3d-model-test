@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority'
 import { ArrowUpRight, CircleDashed } from 'lucide-react'
 
+import { RunStats } from '@/components/run-stats'
 import { demoUrl, type LiveModelSite, type ModelSite } from '@/lib/models'
 
 const card = cva(
@@ -64,6 +65,7 @@ export function ModelCard({ site }: { site: ModelSite }) {
     return (
       <div className={card({ status: 'pending' })}>
         <CardHeading site={site} />
+        <RunStats telemetry={site.telemetry} />
         <span className={action({ status: 'pending' })}>
           Not deployed
           <CircleDashed aria-hidden className="size-3.5" />
@@ -75,6 +77,7 @@ export function ModelCard({ site }: { site: ModelSite }) {
   return (
     <div className={card({ status: 'live' })}>
       <CardHeading site={site} />
+      <RunStats telemetry={site.telemetry} />
       <span className="flex flex-wrap gap-x-6 gap-y-1">
         <LaunchLink href={site.url} label="Play" site={site} />
         <LaunchLink href={demoUrl(site)} label="Demo" site={site} />
