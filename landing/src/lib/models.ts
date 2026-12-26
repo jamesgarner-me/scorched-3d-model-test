@@ -7,6 +7,11 @@ export const labs = ['Anthropic', 'Google', 'OpenAI', 'xAI'] as const
 
 export type Lab = (typeof labs)[number]
 
+/** Coding agents a model can be run in, spelt as they should read on the page. */
+export const harnesses = ['Claude Code', 'Codex', 'Cursor'] as const
+
+export type Harness = (typeof harnesses)[number]
+
 const tokens = z.int().nonnegative()
 
 /** What the one-shot run took, null where unknown. The fields are defined in the README. */
@@ -36,6 +41,8 @@ const identity = {
   name: z.string().min(1),
   /** Lab that made the model, spelt exactly as it should read on the page. */
   lab: z.enum(labs),
+  /** Coding agent the model ran in, or null when that was not recorded. */
+  harness: z.enum(harnesses).nullable(),
   /** Left out when the run was not measured. Never an estimate. */
   telemetry: telemetrySchema.optional(),
 }

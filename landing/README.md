@@ -70,6 +70,7 @@ all derive from it.
   "folder": "sonnet-5",
   "name": "Sonnet 5",
   "lab": "Anthropic",
+  "harness": "Claude Code",
   "status": "live",
   "url": "https://scorched-3d-sonnet-5.vercel.app",
   "telemetry": {
@@ -110,6 +111,11 @@ is unknown. Do not estimate.
 
 Tokens and cost include any helper models the agent called. For a Claude Code run,
 `scripts/run-telemetry.mjs` prints the whole block.
+
+### Harness
+
+`harness` is the coding agent the model ran in. It must be one of the `harnesses` in
+`src/lib/models.ts`, or `null` if it was not recorded. Add new ones to that list.
 
 ### Labs
 

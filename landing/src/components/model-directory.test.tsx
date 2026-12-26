@@ -10,6 +10,7 @@ const sites: ModelSite[] = [
     folder: 'grok-4.6',
     name: 'Grok 4.6',
     lab: 'xAI',
+    harness: 'Cursor',
     status: 'live',
     url: 'https://scorched-3d-grok-46.vercel.app',
   },
@@ -17,6 +18,7 @@ const sites: ModelSite[] = [
     folder: 'opus-5',
     name: 'Opus 5',
     lab: 'Anthropic',
+    harness: 'Claude Code',
     status: 'live',
     url: 'https://scorched-3d-opus-5.vercel.app',
   },
@@ -24,6 +26,7 @@ const sites: ModelSite[] = [
     folder: 'sonnet-5',
     name: 'Sonnet 5',
     lab: 'Anthropic',
+    harness: 'Claude Code',
     status: 'pending',
   },
 ]

@@ -3,6 +3,7 @@
     "folder": "opus-5-6",
     "name": "Opus 5.6",
     "lab": "Anthropic",
+    "harness": "Claude Code",
     "status": "live",
     "url": "https://scorched-3d-opus-5-6.vercel.app",
     "telemetry": {
@@ -17,6 +18,7 @@
     "folder": "fable-5.1",
     "name": "Fable 5.1",
     "lab": "Anthropic",
+    "harness": "Claude Code",
     "status": "live",
     "url": "https://scorched-3d-fable-51.vercel.app"
   },
@@ -24,6 +26,7 @@
     "folder": "opus-5",
     "name": "Opus 5",
     "lab": "Anthropic",
+    "harness": "Claude Code",
     "status": "live",
     "url": "https://scorched-3d-opus-5.vercel.app"
   },
@@ -31,6 +34,7 @@
     "folder": "gemini-4-argon",
     "name": "Gemini 4 Argon",
     "lab": "Google",
+    "harness": "Cursor",
     "status": "live",
     "url": "https://scorched-3d-gemini-argon-4.vercel.app"
   },
@@ -38,6 +42,7 @@
     "folder": "astra-6-3",
     "name": "Astra 6.3",
     "lab": "OpenAI",
+    "harness": "Codex",
     "status": "live",
     "url": "https://scorched-3d-astra-6-3.vercel.app",
     "telemetry": {
@@ -52,6 +57,7 @@
     "folder": "astra-6-2",
     "name": "Astra 6.2",
     "lab": "OpenAI",
+    "harness": null,
     "status": "live",
     "url": "https://scorched-3d-astra-6-2.vercel.app"
   },
@@ -59,6 +65,7 @@
     "folder": "grok-4-7",
     "name": "Grok 4.7",
     "lab": "xAI",
+    "harness": "Cursor",
     "status": "live",
     "url": "https://scorched-3d-grok-4-7.vercel.app",
     "telemetry": {
@@ -73,6 +80,7 @@
     "folder": "grok-4.6",
     "name": "Grok 4.6",
     "lab": "xAI",
+    "harness": "Cursor",
     "status": "live",
     "url": "https://scorched-3d-grok-46.vercel.app"
   }

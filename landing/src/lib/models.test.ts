@@ -6,6 +6,7 @@ const identity = {
   folder: 'opus-5',
   name: 'Opus 5',
   lab: 'Anthropic' as const,
+  harness: 'Claude Code' as const,
 }
 
 const live = { ...identity, status: 'live', url: 'https://scorched-3d-opus-5.vercel.app' }
@@ -14,10 +15,17 @@ const pending = {
   folder: 'sonnet-5',
   name: 'Sonnet 5',
   lab: 'Anthropic',
+  harness: 'Claude Code',
   status: 'pending',
 }
 
-const unattributed = { folder: live.folder, name: live.name, status: live.status, url: live.url }
+const unattributed = {
+  folder: live.folder,
+  name: live.name,
+  harness: live.harness,
+  status: live.status,
+  url: live.url,
+}
 
 const telemetry = {
   inputTokens: 1000,
@@ -45,6 +53,8 @@ const invalidCases: [description: string, data: unknown][] = [
     'more cached input than input',
     [{ ...live, telemetry: { ...telemetry, cachedInputTokens: 1001 } }],
   ],
+  ['a build with no harness', [{ ...live, harness: undefined }]],
+  ['an unknown harness', [{ ...live, harness: 'cursor' }]],
   ['a build with no lab', [unattributed]],
   ['an unknown lab', [{ ...live, lab: 'Acme' }]],
   ['a lab spelt in the wrong case', [{ ...live, lab: 'XAI' }]],
@@ -55,7 +65,13 @@ describe('modelSitesSchema', () => {
   // a directory page full of dead or duplicated links, so its guarantees are
   // worth pinning down individually.
   it('accepts valid entries and orders them by lab, then as listed', () => {
-    const grok = { folder: 'grok-4.6', name: 'Grok 4.6', lab: 'xAI', status: 'pending' }
+    const grok = {
+      folder: 'grok-4.6',
+      name: 'Grok 4.6',
+      lab: 'xAI',
+      harness: null,
+      status: 'pending',
+    }
     const result = modelSitesSchema.safeParse([grok, pending, live])
 
     expect(result.success).toBe(true)
