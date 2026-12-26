@@ -22,6 +22,7 @@ models/astra-6-2/        Astra 6.2 one-shot
 models/astra-6-3/        Astra 6.3 one-shot
 models/fable-5.1/        Fable 5.1 one-shot
 models/gemini-4-argon/   Gemini 4 Argon one-shot
+models/glm-5-3-max/      GLM 5.3 (max) one-shot
 models/grok-4.6/         Grok 4.6 one-shot
 models/grok-4-7/         Grok 4.7 one-shot
 models/opus-5/           Opus 5 one-shot
@@ -113,6 +114,7 @@ in their names, and their URLs differ:
 | `models/astra-6-3` | https://scorched-3d-astra-6-3.vercel.app |
 | `models/fable-5.1` | https://scorched-3d-fable-51.vercel.app |
 | `models/gemini-4-argon` | https://scorched-3d-gemini-argon-4.vercel.app |
+| `models/glm-5-3-max` | https://scorched-3d-glm-5-3-max.vercel.app |
 | `models/grok-4.6` | https://scorched-3d-grok-46.vercel.app |
 | `models/grok-4-7` | https://scorched-3d-grok-4-7.vercel.app |
 | `models/opus-5` | https://scorched-3d-opus-5.vercel.app |

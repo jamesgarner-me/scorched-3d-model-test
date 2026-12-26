@@ -3,7 +3,7 @@ import { z } from 'zod'
 import modelsData from '@/data/models.json'
 
 /** Every lab with a section on the page, in the alphabetical order they appear. */
-export const labs = ['Anthropic', 'Google', 'OpenAI', 'xAI'] as const
+export const labs = ['Anthropic', 'Google', 'OpenAI', 'xAI', 'Z.ai'] as const
 
 export type Lab = (typeof labs)[number]
 

@@ -83,5 +83,20 @@
     "harness": "Cursor",
     "status": "live",
     "url": "https://scorched-3d-grok-46.vercel.app"
+  },
+  {
+    "folder": "glm-5-3-max",
+    "name": "GLM 5.3 (max)",
+    "lab": "Z.ai",
+    "harness": "Cursor",
+    "status": "live",
+    "url": "https://scorched-3d-glm-5-3-max.vercel.app",
+    "telemetry": {
+      "inputTokens": null,
+      "cachedInputTokens": null,
+      "outputTokens": null,
+      "costUsd": null,
+      "durationSeconds": 2697
+    }
   }
 ]
