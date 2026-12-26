@@ -2,13 +2,18 @@ import { z } from 'zod'
 
 import modelsData from '@/data/models.json'
 
+/** Every lab with a section on the page, in the alphabetical order they appear. */
+export const labs = ['Anthropic', 'Google', 'OpenAI', 'xAI'] as const
+
+export type Lab = (typeof labs)[number]
+
 const identity = {
   /** Folder under `models/` in the monorepo that this deployment is built from. */
   folder: z.string().regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/, 'must be a lowercase folder name'),
   /** Model name as it should read on the page. */
   name: z.string().min(1),
   /** Lab that made the model, spelt exactly as it should read on the page. */
-  lab: z.enum(['Anthropic', 'Google', 'OpenAI', 'xAI']),
+  lab: z.enum(labs),
 }
 
 /**
@@ -49,10 +54,23 @@ const uniqueBy = <T>(items: readonly T[], key: (item: T) => string | undefined) 
   })
 }
 
+export type LabGroup = { lab: Lab; sites: ModelSite[] }
+
 /**
- * Sorted here rather than validated, so the JSON can be appended to in any
- * order: this is a directory and not a leaderboard, and a page whose ordering
- * implies a result would undermine the comparison it exists to present.
+ * Labs run alphabetically and those with no builds are left out. Within a lab
+ * the given order is kept, which for `models.json` means newest model first.
+ */
+export function groupByLab(sites: readonly ModelSite[]): LabGroup[] {
+  return labs
+    .map((lab) => ({ lab, sites: sites.filter((site) => site.lab === lab) }))
+    .filter((group) => group.sites.length > 0)
+}
+
+/**
+ * Parsed into page order, so everything derived from the list agrees with what
+ * is on screen. Order within a lab comes from the JSON, which must list that
+ * lab's newest model first. It records recency and not ranking: this is a
+ * directory, and nothing about its order says which build is better.
  */
 export const modelSitesSchema = z
   .array(modelSiteSchema)
@@ -74,7 +92,7 @@ export const modelSitesSchema = z
       })
     }
   })
-  .transform((sites) => [...sites].sort((a, b) => a.folder.localeCompare(b.folder, 'en')))
+  .transform((sites) => groupByLab(sites).flatMap((group) => group.sites))
 
 function parseModelSites(data: unknown): ModelSite[] {
   const result = modelSitesSchema.safeParse(data)

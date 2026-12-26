@@ -29,12 +29,9 @@ const action = cva('flex items-center gap-1.5 text-[0.68rem] tracking-[0.22em] u
 
 function CardHeading({ site }: { site: ModelSite }) {
   return (
-    <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <strong className="font-display text-2xl font-bold tracking-wide text-amber uppercase">
-        {site.name}
-      </strong>
-      <span className="text-[0.7rem] text-amber-dim">{site.lab}</span>
-    </span>
+    <strong className="font-display text-2xl font-bold tracking-wide text-amber uppercase">
+      {site.name}
+    </strong>
   )
 }
 

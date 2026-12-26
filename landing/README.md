@@ -1,8 +1,8 @@
 # landing
 
-The directory page for the comparison: a list of links, one per deployed model
-build. It is not part of the comparison itself, so unlike the folders under
-`models/` this one can be iterated freely.
+The directory page for the comparison: links to every deployed model
+build, grouped by lab. It is not part of the comparison itself, so unlike the
+folders under `models/` this one can be iterated freely.
 
 ## Run
 
@@ -61,13 +61,15 @@ build time, because the page is prerendered.
 
 ## Adding a model
 
-Append an entry to `src/data/models.json`. Nothing else needs to change: the
-list, the structured data, and the Open Graph image all derive from it.
+Add an entry to `src/data/models.json`, above that lab's older models. Nothing
+else needs to change: the list, the structured data, and the Open Graph image
+all derive from it.
 
 ```json
 {
   "folder": "sonnet-5",
   "name": "Sonnet 5",
+  "lab": "Anthropic",
   "status": "live",
   "url": "https://scorched-3d-sonnet-5.vercel.app"
 }
@@ -81,6 +83,10 @@ If the folder is committed before its Vercel project exists, use
 placeholder rather than a dead link, and the schema will reject the entry if it
 carries a URL anyway.
 
-Order does not matter. Entries are sorted by folder when they are parsed,
-because this is a directory rather than a leaderboard and a page whose ordering
-implies a result would undermine the comparison it exists to present.
+Order matters within a lab: put the newest model first. The page has one section
+per lab, and each section keeps the order of the JSON. That order is recency and
+not ranking, because this is a directory rather than a leaderboard. Labs
+themselves are always alphabetical, and a lab with no models has no section.
+
+`lab` must be one of the `labs` in `src/lib/models.ts`. For a lab that is not
+there yet, add it to that list in alphabetical position.

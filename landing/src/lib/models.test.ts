@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { demoUrl, modelSites, modelSitesSchema } from '@/lib/models'
+import { demoUrl, groupByLab, labs, modelSites, modelSitesSchema } from '@/lib/models'
 
 const identity = {
   folder: 'opus-5',
@@ -37,11 +37,13 @@ describe('modelSitesSchema', () => {
   // This schema is the only thing standing between a hand-edited JSON file and
   // a directory page full of dead or duplicated links, so its guarantees are
   // worth pinning down individually.
-  it('accepts valid entries and sorts them so the page implies no ranking', () => {
-    const result = modelSitesSchema.safeParse([pending, live])
+  it('accepts valid entries and orders them by lab, then as listed', () => {
+    const grok = { folder: 'grok-4.6', name: 'Grok 4.6', lab: 'xAI', status: 'pending' }
+    const result = modelSitesSchema.safeParse([grok, pending, live])
 
     expect(result.success).toBe(true)
-    expect(result.data?.map((site) => site.folder)).toEqual(['opus-5', 'sonnet-5'])
+    // Sonnet before Opus is not alphabetical, so this fails if a sort returns.
+    expect(result.data?.map((site) => site.folder)).toEqual(['sonnet-5', 'opus-5', 'grok-4.6'])
   })
 
   it.each(invalidCases)('rejects %s', (_description, data) => {
@@ -62,14 +64,21 @@ describe('demoUrl', () => {
   })
 })
 
+describe('labs', () => {
+  it('lists labs alphabetically, ignoring case', () => {
+    expect(labs).toStrictEqual([...labs].sort((a, b) => a.localeCompare(b, 'en')))
+  })
+})
+
 describe('modelSites', () => {
   // Parsing runs at module load, so a bad edit fails `next build` instead of
   // reaching production. Importing this at all proves the committed JSON is
-  // valid; the ordering check proves the sort actually applied to it.
-  it('exposes the committed directory data in alphabetical order', () => {
-    const folders = modelSites.map((site) => site.folder)
+  // valid; recency cannot be checked without dates, so the known pair is pinned.
+  it('exposes the committed directory data in page order', () => {
+    expect(modelSites).toStrictEqual(groupByLab(modelSites).flatMap((group) => group.sites))
 
-    expect(folders.length).toBeGreaterThan(0)
-    expect(folders).toStrictEqual([...folders].sort((a, b) => a.localeCompare(b, 'en')))
+    const folders = modelSites.map((site) => site.folder)
+    expect(folders).toEqual(expect.arrayContaining(['fable-5.1', 'opus-5']))
+    expect(folders.indexOf('fable-5.1')).toBeLessThan(folders.indexOf('opus-5'))
   })
 })
