@@ -1,5 +1,20 @@
 [
   {
+    "folder": "opus-5-6-cursor",
+    "name": "Opus 5.6 (Cursor)",
+    "lab": "Anthropic",
+    "harness": "Cursor",
+    "status": "live",
+    "url": "https://scorched-3d-opus-5-6-cursor.vercel.app",
+    "telemetry": {
+      "inputTokens": null,
+      "cachedInputTokens": null,
+      "outputTokens": null,
+      "costUsd": null,
+      "durationSeconds": 1991
+    }
+  },
+  {
     "folder": "opus-5-6",
     "name": "Opus 5.6",
     "lab": "Anthropic",

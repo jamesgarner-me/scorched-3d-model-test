@@ -16,6 +16,7 @@ apps=(
   "models/grok-4-7"
   "models/opus-5"
   "models/opus-5-6"
+  "models/opus-5-6-cursor"
 )
 
 for app in "${apps[@]}"; do
