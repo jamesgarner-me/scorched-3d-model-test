@@ -19,6 +19,7 @@ generates it.
 docs/PRD.md              Product requirements (copied from the original Scorched 3D PRD)
 docs/prompt.md           Prompt to paste into each model (fill this in before a run)
 models/astra-6-2/        Astra 6.2 one-shot
+models/astra-6-3/        Astra 6.3 one-shot
 models/fable-5.1/        Fable 5.1 one-shot
 models/gemini-4-argon/   Gemini 4 Argon one-shot
 models/grok-4.6/         Grok 4.6 one-shot
@@ -109,6 +110,7 @@ in their names, and their URLs differ:
 | Folder | Deployment |
 | --- | --- |
 | `models/astra-6-2` | https://scorched-3d-astra-6-2.vercel.app |
+| `models/astra-6-3` | https://scorched-3d-astra-6-3.vercel.app |
 | `models/fable-5.1` | https://scorched-3d-fable-51.vercel.app |
 | `models/gemini-4-argon` | https://scorched-3d-gemini-argon-4.vercel.app |
 | `models/grok-4.6` | https://scorched-3d-grok-46.vercel.app |

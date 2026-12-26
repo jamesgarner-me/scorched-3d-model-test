@@ -35,6 +35,20 @@
     "url": "https://scorched-3d-gemini-argon-4.vercel.app"
   },
   {
+    "folder": "astra-6-3",
+    "name": "Astra 6.3",
+    "lab": "OpenAI",
+    "status": "live",
+    "url": "https://scorched-3d-astra-6-3.vercel.app",
+    "telemetry": {
+      "inputTokens": 4534716,
+      "cachedInputTokens": 4454256,
+      "outputTokens": 34985,
+      "costUsd": null,
+      "durationSeconds": 1178
+    }
+  },
+  {
     "folder": "astra-6-2",
     "name": "Astra 6.2",
     "lab": "OpenAI",

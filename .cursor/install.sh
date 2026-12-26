@@ -10,6 +10,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 apps=(
   "landing"
   "models/astra-6-2"
+  "models/astra-6-3"
   "models/fable-5.1"
   "models/grok-4.6"
   "models/grok-4-7"
