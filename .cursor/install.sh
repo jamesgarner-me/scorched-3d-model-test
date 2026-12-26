@@ -12,6 +12,7 @@ apps=(
   "models/astra-6-2"
   "models/fable-5.1"
   "models/grok-4.6"
+  "models/grok-4-7"
   "models/opus-5"
   "models/opus-5-6"
 )

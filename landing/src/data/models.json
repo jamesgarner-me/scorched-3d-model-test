@@ -42,6 +42,20 @@
     "url": "https://scorched-3d-astra-6-2.vercel.app"
   },
   {
+    "folder": "grok-4-7",
+    "name": "Grok 4.7",
+    "lab": "xAI",
+    "status": "live",
+    "url": "https://scorched-3d-grok-4-7.vercel.app",
+    "telemetry": {
+      "inputTokens": null,
+      "cachedInputTokens": null,
+      "outputTokens": null,
+      "costUsd": null,
+      "durationSeconds": 337
+    }
+  },
+  {
     "folder": "grok-4.6",
     "name": "Grok 4.6",
     "lab": "xAI",
