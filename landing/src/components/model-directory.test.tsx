@@ -30,8 +30,8 @@ const sites: ModelSite[] = [
 
 describe('ModelDirectory', () => {
   // The whole purpose of the page: every deployed build can be launched as
-  // player versus computer or as a computer versus computer demo, in the order
-  // given, each announced as leaving the site.
+  // player versus computer or as a computer versus computer demo, in page
+  // order, each announced as leaving the site.
   it('offers a play link and a demo link for every deployed build', () => {
     render(<ModelDirectory sites={sites} />)
 
@@ -49,29 +49,53 @@ describe('ModelDirectory', () => {
     expect(demo).toHaveAttribute('rel', 'noopener noreferrer')
 
     expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
-      'https://scorched-3d-grok-46.vercel.app',
-      'https://scorched-3d-grok-46.vercel.app/?mode=demo',
       'https://scorched-3d-opus-5.vercel.app',
       'https://scorched-3d-opus-5.vercel.app/?mode=demo',
+      'https://scorched-3d-grok-46.vercel.app',
+      'https://scorched-3d-grok-46.vercel.app/?mode=demo',
     ])
   })
 
-  // Labs are spelt by hand in the JSON ("xAI", not "XAI"), so the card must
-  // show them as written, deployed or not, without folding them into a link.
-  // The lab replaces the folder path, which only repeated the model name.
-  it('labels every build with its lab exactly as written', () => {
+  // One section per lab, labs alphabetical whatever order the builds arrive in,
+  // and none for a lab with nothing to show. Lab names are asserted as written
+  // ("xAI", not "XAI") because the capitals on screen come from CSS alone.
+  it('groups builds into a labelled section per lab, omitting empty labs', () => {
     render(<ModelDirectory sites={sites} />)
 
-    expect(screen.queryByText(/models\//)).not.toBeInTheDocument()
+    const headings = screen.getAllByRole('heading', { level: 2 })
+    expect(headings.map((heading) => heading.textContent)).toEqual(['Anthropic', 'xAI'])
+    expect(screen.getAllByRole('region')).toHaveLength(2)
 
-    const labs = screen
-      .getAllByRole('listitem')
-      .map((item) => within(item).getByText(/^(xAI|Anthropic)$/))
-    expect(labs.map((lab) => lab.textContent)).toEqual(['xAI', 'Anthropic', 'Anthropic'])
-    for (const lab of labs) expect(lab).toBeVisible()
+    const buildsBy = (lab: string) => {
+      const section = screen.getByRole('region', { name: lab })
+      const list = within(section).getByRole('list', { name: `${lab} builds` })
+      return within(list)
+        .getAllByRole('listitem')
+        .map((item) => within(item).getByText(/^(Grok|Opus|Sonnet) /).textContent)
+    }
+    expect(buildsBy('Anthropic')).toEqual(['Opus 5', 'Sonnet 5'])
+    expect(buildsBy('xAI')).toEqual(['Grok 4.6'])
+  })
 
-    for (const link of screen.getAllByRole('link')) {
-      expect(link).not.toHaveAccessibleName(expect.stringMatching(/xAI|Anthropic/))
+  // The given order is recency, so it must survive grouping rather than being
+  // re-sorted by name.
+  it('keeps the given order within a lab', () => {
+    render(<ModelDirectory sites={[...sites].reverse()} />)
+
+    const section = screen.getByRole('region', { name: 'Anthropic' })
+    expect(
+      within(section)
+        .getAllByText(/^(Opus|Sonnet) 5$/)
+        .map((name) => name.textContent),
+    ).toEqual(['Sonnet 5', 'Opus 5'])
+  })
+
+  // The section heading already names the lab, so cards must not repeat it.
+  it('does not repeat the lab on each card', () => {
+    render(<ModelDirectory sites={sites} />)
+
+    for (const item of screen.getAllByRole('listitem')) {
+      expect(item).not.toHaveTextContent(/xAI|Anthropic/)
     }
   })
 
@@ -86,7 +110,7 @@ describe('ModelDirectory', () => {
     expect(screen.getByText('Sonnet 5')).toBeVisible()
     expect(screen.getByText('Not deployed')).toBeVisible()
 
-    for (const name of [/^Play Grok/, /^Demo Grok/, /^Play Opus/, /^Demo Opus/]) {
+    for (const name of [/^Play Opus/, /^Demo Opus/, /^Play Grok/, /^Demo Grok/]) {
       await user.tab()
       expect(screen.getByRole('link', { name })).toHaveFocus()
     }
