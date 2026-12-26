@@ -68,6 +68,35 @@ Flags:
 - `--verify`: run `npm ci` (or `npm install`) and `npm run build` in the temp directory
   before copying. Failures warn but do not block.
 - `--keep`: keep the temp directory instead of asking whether to delete it.
+- `--telemetry-log <file>`: print the run's tokens, cost and time, ready for
+  `models.json`. See below.
+
+### Recording tokens, cost and time
+
+The landing page shows these for each model. The prompt asks the model to time
+itself and write `telemetry.json`, with tokens and cost only if its tool reports
+them. The bootstrap script prints that file when you press Enter. It is
+self-reported, so check it against the tool's own usage report, and replace it
+with real figures where you can.
+
+A log is more reliable. Save it during the run, since agents may delete theirs
+later.
+
+For Claude Code, run the prompt headless from the temp directory and keep the log
+outside it:
+
+```
+claude -p --model <model-id> --permission-mode auto --output-format stream-json \
+  --verbose < docs/prompt.md > ~/<name>-run.jsonl
+```
+
+The file only has to exist by the time you press Enter, so you can pass
+`--telemetry-log ~/<name>-run.jsonl` when you start the bootstrap script. You can
+also run `node scripts/run-telemetry.mjs <file>` at any time.
+
+For other tools, copy the figures from the tool's own usage report. Never estimate
+them: use `null` for a missing figure, or leave `telemetry` out if you have none. The
+fields are defined in [landing/README.md](landing/README.md#run-telemetry).
 
 ## Deployment
 

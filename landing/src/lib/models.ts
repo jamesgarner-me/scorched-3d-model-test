@@ -7,6 +7,28 @@ export const labs = ['Anthropic', 'Google', 'OpenAI', 'xAI'] as const
 
 export type Lab = (typeof labs)[number]
 
+const tokens = z.int().nonnegative()
+
+/** What the one-shot run took, null where unknown. The fields are defined in the README. */
+const telemetrySchema = z
+  .strictObject({
+    /** All input, cache reads and writes included. */
+    inputTokens: tokens.nullable(),
+    /** The part of `inputTokens` read from cache. */
+    cachedInputTokens: tokens.nullable(),
+    outputTokens: tokens.nullable(),
+    /** At list price. */
+    costUsd: z.number().nonnegative().nullable(),
+    /** Wall clock, from prompt to finish. */
+    durationSeconds: z.int().positive().nullable(),
+  })
+  .refine((run) => (run.cachedInputTokens ?? 0) <= (run.inputTokens ?? Infinity), {
+    path: ['cachedInputTokens'],
+    message: 'cannot exceed inputTokens, which includes it',
+  })
+
+export type Telemetry = z.infer<typeof telemetrySchema>
+
 const identity = {
   /** Folder under `models/` in the monorepo that this deployment is built from. */
   folder: z.string().regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/, 'must be a lowercase folder name'),
@@ -14,6 +36,8 @@ const identity = {
   name: z.string().min(1),
   /** Lab that made the model, spelt exactly as it should read on the page. */
   lab: z.enum(labs),
+  /** Left out when the run was not measured. Never an estimate. */
+  telemetry: telemetrySchema.optional(),
 }
 
 /**
