@@ -1,5 +1,12 @@
 [
   {
+    "folder": "opus-5-6",
+    "name": "Opus 5.6",
+    "lab": "Anthropic",
+    "status": "live",
+    "url": "https://scorched-3d-opus-5-6.vercel.app"
+  },
+  {
     "folder": "fable-5.1",
     "name": "Fable 5.1",
     "lab": "Anthropic",

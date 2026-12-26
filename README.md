@@ -23,6 +23,7 @@ models/fable-5.1/        Fable 5.1 one-shot
 models/gemini-4-argon/   Gemini 4 Argon one-shot
 models/grok-4.6/         Grok 4.6 one-shot
 models/opus-5/           Opus 5 one-shot
+models/opus-5-6/         Opus 5.6 one-shot
 landing/                 Directory page linking out to every deployed one-shot
 scripts/                 Tooling for setting up and collecting model tests
 ```
@@ -82,6 +83,7 @@ in their names, and their URLs differ:
 | `models/gemini-4-argon` | https://scorched-3d-gemini-argon-4.vercel.app |
 | `models/grok-4.6` | https://scorched-3d-grok-46.vercel.app |
 | `models/opus-5` | https://scorched-3d-opus-5.vercel.app |
+| `models/opus-5-6` | https://scorched-3d-opus-5-6.vercel.app |
 
 `landing/` deploys the same way and lists all of the above. When a new model
 folder is deployed, add it to `landing/src/data/models.json`.

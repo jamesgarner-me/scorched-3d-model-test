@@ -13,6 +13,7 @@ apps=(
   "models/fable-5.1"
   "models/grok-4.6"
   "models/opus-5"
+  "models/opus-5-6"
 )
 
 for app in "${apps[@]}"; do
