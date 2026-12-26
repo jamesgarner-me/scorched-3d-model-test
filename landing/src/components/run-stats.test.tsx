@@ -18,9 +18,10 @@ const shown = () =>
 
 describe('RunStats', () => {
   it('shows tokens, cost and time for a measured run', () => {
-    render(<RunStats telemetry={telemetry} />)
+    render(<RunStats harness="Cursor" telemetry={telemetry} />)
 
     expect(shown()).toEqual([
+      ['Harness', 'Cursor'],
       ['Input tokens', '4.1M (90% cached)'],
       ['Output tokens', '141.7K'],
       ['Approx. cost', '~$6.09'],
@@ -29,7 +30,12 @@ describe('RunStats', () => {
   })
 
   it('handles runs over an hour and runs with no caching', () => {
-    render(<RunStats telemetry={{ ...telemetry, cachedInputTokens: 0, durationSeconds: 3900 }} />)
+    render(
+      <RunStats
+        harness="Cursor"
+        telemetry={{ ...telemetry, cachedInputTokens: 0, durationSeconds: 3900 }}
+      />,
+    )
 
     expect(shown()).toEqual(
       expect.arrayContaining([
@@ -42,9 +48,15 @@ describe('RunStats', () => {
   // Many tools only let a model time itself, so tokens and cost can be missing.
   it('marks each missing figure rather than showing zero', () => {
     const unknown = { inputTokens: null, cachedInputTokens: null, outputTokens: null }
-    render(<RunStats telemetry={{ ...unknown, costUsd: null, durationSeconds: 2230 }} />)
+    render(
+      <RunStats
+        harness="Cursor"
+        telemetry={{ ...unknown, costUsd: null, durationSeconds: 2230 }}
+      />,
+    )
 
     expect(shown()).toEqual([
+      ['Harness', 'Cursor'],
       ['Input tokens', 'Not recorded'],
       ['Output tokens', 'Not recorded'],
       ['Approx. cost', 'Not recorded'],
@@ -52,11 +64,20 @@ describe('RunStats', () => {
     ])
   })
 
-  // Most early runs were never measured, and must not look like zeroes.
-  it('says so when the run was not measured', () => {
-    render(<RunStats telemetry={undefined} />)
+  // Most early runs were never measured, and must not look like zeroes. The
+  // harness is known separately, so it still shows.
+  it('says once that a run was not measured, and still names the harness', () => {
+    render(<RunStats harness="Claude Code" telemetry={undefined} />)
 
-    expect(screen.getByText('Run stats not recorded')).toBeVisible()
-    expect(screen.queryByRole('term')).not.toBeInTheDocument()
+    expect(shown()).toEqual([
+      ['Harness', 'Claude Code'],
+      ['Run stats', 'Not recorded'],
+    ])
+  })
+
+  it('says so when the harness was not recorded', () => {
+    render(<RunStats harness={null} telemetry={telemetry} />)
+
+    expect(shown()[0]).toEqual(['Harness', 'Not recorded'])
   })
 })
