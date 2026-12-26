@@ -39,6 +39,19 @@ describe('RunStats', () => {
     )
   })
 
+  // Many tools only let a model time itself, so tokens and cost can be missing.
+  it('marks each missing figure rather than showing zero', () => {
+    const unknown = { inputTokens: null, cachedInputTokens: null, outputTokens: null }
+    render(<RunStats telemetry={{ ...unknown, costUsd: null, durationSeconds: 2230 }} />)
+
+    expect(shown()).toEqual([
+      ['Input tokens', 'Not recorded'],
+      ['Output tokens', 'Not recorded'],
+      ['Approx. cost', 'Not recorded'],
+      ['Worked for', '37 min'],
+    ])
+  })
+
   // Most early runs were never measured, and must not look like zeroes.
   it('says so when the run was not measured', () => {
     render(<RunStats telemetry={undefined} />)

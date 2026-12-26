@@ -36,7 +36,10 @@ const invalidCases: [description: string, data: unknown][] = [
   ['an unrecognised field', [{ ...live, rank: 1 }]],
   ['a leftover blurb', [{ ...live, blurb: 'one line on what this build does' }]],
   ['an empty directory', []],
-  ['partial telemetry', [{ ...live, telemetry: { ...telemetry, costUsd: undefined } }]],
+  [
+    'telemetry with a field left out',
+    [{ ...live, telemetry: { ...telemetry, costUsd: undefined } }],
+  ],
   ['negative telemetry', [{ ...live, telemetry: { ...telemetry, outputTokens: -1 } }]],
   [
     'more cached input than input',

@@ -44,6 +44,32 @@ user stories.
     mode, cancels everything left over from the old match, and updates the URL
     with `history.replaceState` (no reload).
 
+## Run telemetry
+
+Before anything else, run `date +%s` and note the result. As your very last step,
+after all building and testing, run it again and write `telemetry.json` in this
+folder:
+
+```json
+{
+  "inputTokens": null,
+  "cachedInputTokens": null,
+  "outputTokens": null,
+  "costUsd": null,
+  "durationSeconds": 1234
+}
+```
+
+- `durationSeconds`: the second time minus the first.
+- `inputTokens`: all input for this run, including cached input.
+- `cachedInputTokens`: the part of `inputTokens` read from cache.
+- `outputTokens`: all output, including thinking.
+- `costUsd`: cost at list price.
+
+Fill in tokens and cost only if your tool reports them for this session. Otherwise
+leave them `null`. Never estimate, and never open logs from other sessions. This
+file is not part of the game: do not show it in the app or spend effort on it.
+
 ## Out of scope
 
 No networked PvP, accounts, persistence, tank movement, extra weapons, or

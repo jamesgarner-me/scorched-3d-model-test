@@ -9,20 +9,20 @@ export type Lab = (typeof labs)[number]
 
 const tokens = z.int().nonnegative()
 
-/** What the one-shot run took. The fields are defined in the README. */
+/** What the one-shot run took, null where unknown. The fields are defined in the README. */
 const telemetrySchema = z
   .strictObject({
     /** All input, cache reads and writes included. */
-    inputTokens: tokens,
+    inputTokens: tokens.nullable(),
     /** The part of `inputTokens` read from cache. */
-    cachedInputTokens: tokens,
-    outputTokens: tokens,
+    cachedInputTokens: tokens.nullable(),
+    outputTokens: tokens.nullable(),
     /** At list price. */
-    costUsd: z.number().nonnegative(),
+    costUsd: z.number().nonnegative().nullable(),
     /** Wall clock, from prompt to finish. */
-    durationSeconds: z.int().positive(),
+    durationSeconds: z.int().positive().nullable(),
   })
-  .refine((run) => run.cachedInputTokens <= run.inputTokens, {
+  .refine((run) => (run.cachedInputTokens ?? 0) <= (run.inputTokens ?? Infinity), {
     path: ['cachedInputTokens'],
     message: 'cannot exceed inputTokens, which includes it',
   })

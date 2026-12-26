@@ -97,8 +97,9 @@ themselves are always alphabetical, and a lab with no models has no section.
 
 ### Run telemetry
 
-`telemetry` is optional, but all of its fields are required once it is there.
-Leave it out when the run was not measured, and the card says so. Do not estimate.
+`telemetry` is optional: leave it out when the run was not measured, and the card
+says so. Once it is there, every field is required, with `null` for any figure that
+is unknown. Do not estimate.
 
 - `inputTokens`: all input, including cache reads and cache writes.
 - `cachedInputTokens`: the part of `inputTokens` read from cache.

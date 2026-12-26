@@ -11,26 +11,30 @@ function duration(seconds: number): string {
 }
 
 /**
- * What the one-shot run took. An unmeasured run says so, because a blank would
+ * What the one-shot run took. Anything unmeasured says so, because a blank would
  * read as an oversight and an estimate would sit beside real figures unmarked.
  */
 export function RunStats({ telemetry }: { telemetry: Telemetry | undefined }) {
-  if (!telemetry) return <p className="text-xs text-foam/65">Run stats not recorded</p>
+  if (!telemetry || Object.values(telemetry).every((value) => value === null))
+    return <p className="text-xs text-foam/65">Run stats not recorded</p>
 
   const { inputTokens, cachedInputTokens, outputTokens, costUsd, durationSeconds } = telemetry
   const stats = [
     {
       label: 'Input tokens',
-      value: tokenCount.format(inputTokens),
+      value: inputTokens === null ? null : tokenCount.format(inputTokens),
       // Cached input is far cheaper, so without this the cost looks wrong.
       note:
-        cachedInputTokens > 0
+        inputTokens && cachedInputTokens
           ? `${percent.format(cachedInputTokens / inputTokens)} cached`
           : undefined,
     },
-    { label: 'Output tokens', value: tokenCount.format(outputTokens) },
-    { label: 'Approx. cost', value: `~${dollars.format(costUsd)}` },
-    { label: 'Worked for', value: duration(durationSeconds) },
+    {
+      label: 'Output tokens',
+      value: outputTokens === null ? null : tokenCount.format(outputTokens),
+    },
+    { label: 'Approx. cost', value: costUsd === null ? null : `~${dollars.format(costUsd)}` },
+    { label: 'Worked for', value: durationSeconds === null ? null : duration(durationSeconds) },
   ]
 
   return (
@@ -39,7 +43,7 @@ export function RunStats({ telemetry }: { telemetry: Telemetry | undefined }) {
         <div key={label}>
           <dt className="text-xs text-foam/65">{label}</dt>
           <dd className="text-sm text-foam">
-            {value}
+            {value ?? <span className="text-xs text-foam/65">Not recorded</span>}
             {note && <span className="text-xs text-foam/65"> ({note})</span>}
           </dd>
         </div>

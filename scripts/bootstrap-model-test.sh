@@ -168,6 +168,12 @@ if [[ -n "${TELEMETRY_LOG}" ]]; then
   echo "Run telemetry, for this model's entry in landing/src/data/models.json:"
   node "${SCRIPT_DIR}/run-telemetry.mjs" "${TELEMETRY_LOG}" ||
     echo "Warning: could not read telemetry. The app was still copied." >&2
+elif [[ -f "${DEST}/telemetry.json" ]]; then
+  echo
+  echo "Telemetry reported by the model itself. Check it before adding it as"
+  echo "\"telemetry\" to this model's entry in landing/src/data/models.json:"
+  cat "${DEST}/telemetry.json"
+  echo
 fi
 
 cat <<EOF
