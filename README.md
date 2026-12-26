@@ -18,7 +18,7 @@ generates it.
 ```
 docs/PRD.md              Product requirements (copied from the original Scorched 3D PRD)
 docs/prompt.md           Prompt to paste into each model (fill this in before a run)
-models/astra/            Astra one-shot
+models/astra-6-2/        Astra 6.2 one-shot
 models/fable-5.1/        Fable 5.1 one-shot
 models/gemini-4-argon/   Gemini 4 Argon one-shot
 models/grok-4.6/         Grok 4.6 one-shot
@@ -47,9 +47,10 @@ afterwards.
 
 ### Instructions
 
-1. Run `./scripts/bootstrap-model-test.sh <name>` (for example `gpt-6`). Use a
-   lowercase name with digits, dots and hyphens. It refuses to overwrite an
-   existing `models/<name>`.
+1. Run `./scripts/bootstrap-model-test.sh <name>` (for example `gpt-6-1` for
+   GPT 6.1). Use a lowercase name with digits and hyphens, and a hyphen in place
+   of any dot in the version. It refuses to overwrite an existing
+   `models/<name>`.
 2. Open the printed temp directory in a **new** editor window. Never open this
    repo, or add it as a workspace root, in that window.
 3. Paste the contents of `docs/prompt.md` into the model and let it build. Do
@@ -71,11 +72,12 @@ Flags:
 
 Each model folder is its own Vercel project, with that folder as the Root
 Directory. Projects are not created until a folder contains a buildable app.
-Project names drop the dots from the folder name:
+New projects are named `scorched-3d-<folder>`. Some older folders still have dots
+in their names, and their URLs differ:
 
 | Folder | Deployment |
 | --- | --- |
-| `models/astra` | https://scorched-3d-astra.vercel.app |
+| `models/astra-6-2` | https://scorched-3d-astra-6-2.vercel.app |
 | `models/fable-5.1` | https://scorched-3d-fable-51.vercel.app |
 | `models/gemini-4-argon` | https://scorched-3d-gemini-argon-4.vercel.app |
 | `models/grok-4.6` | https://scorched-3d-grok-46.vercel.app |

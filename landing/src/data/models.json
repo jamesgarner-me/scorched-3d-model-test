@@ -21,11 +21,11 @@
     "url": "https://scorched-3d-gemini-argon-4.vercel.app"
   },
   {
-    "folder": "astra",
-    "name": "Astra",
+    "folder": "astra-6-2",
+    "name": "Astra 6.2",
     "lab": "OpenAI",
     "status": "live",
-    "url": "https://scorched-3d-astra.vercel.app"
+    "url": "https://scorched-3d-astra-6-2.vercel.app"
   },
   {
     "folder": "grok-4.6",
